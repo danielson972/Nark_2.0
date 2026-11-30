@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b0c0hffr8dc18"]
+
+[ext_resource type="Texture2D" uid="uid://ch61xs4g83l8h" path="res://assets/mobs/javali/Jargos.png" id="1_eghk3"]
+
+[sub_resource type="Animation" id="Animation_gv8uf"]
+resource_name = "parado"
+length = 1.2
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3j8xh"]
+_data = {
+&"parado": SubResource("Animation_gv8uf")
+}
+
+[node name="Caçador" type="Node2D" unique_id=1766116200]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943351543]
+scale = Vector2(0.6679399, 0.6679399)
+texture = ExtResource("1_eghk3")
+hframes = 4
+vframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=1823573485]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_3j8xh")
+autoplay = &"parado"

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://s4348efoheg1"]
 
+[ext_resource type="Script" path="res://scripts/mapas/TamanhoDoMapa.cs" id="tamanho_mapa"]
 [ext_resource type="Texture2D" uid="uid://cettgj2svuea8" path="res://assets/sprites/ambiente/interiro_caverna/leste/caverna.png" id="1_ap8h7"]
 [ext_resource type="Texture2D" uid="uid://jdc3ni4wwjyc" path="res://assets/sprites/fundos/fundo_preto.png" id="2_fkdth"]
 [ext_resource type="PackedScene" uid="uid://censavepw8go" path="res://scenes/personagens/Heroi.tscn" id="3_heroi"]
@@ -1256,7 +1257,9 @@ agent_radius = 34.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_saida_floresta"]
 size = Vector2(208, 96)
 
-[node name="Node2D2" type="Node2D" unique_id=1544005889 groups=["geometria_caverna_leste"]]
+[node name="Node2D2" type="Node2D" unique_id=1544005889 groups=["geometria_caverna_leste"] node_paths=PackedStringArray("CameraDoMapa")]
+script = ExtResource("tamanho_mapa")
+CameraDoMapa = NodePath("Heroi/Camera2D")
 
 [node name="Fundo" type="Sprite2D" parent="." unique_id=1893598467]
 position = Vector2(514.0001, -536.5001)

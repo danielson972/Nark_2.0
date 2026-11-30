@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://8rd4v26ac4vh"]
+
+[ext_resource type="Texture2D" uid="uid://cjqdd2yhf8rgr" path="res://assets/npc/caçador/caçador1.png" id="1_g8h8n"]
+
+[sub_resource type="Animation" id="Animation_gv8uf"]
+resource_name = "parado"
+length = 1.2
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3j8xh"]
+_data = {
+&"parado": SubResource("Animation_gv8uf")
+}
+
+[node name="Caçador" type="Node2D" unique_id=1766116200]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943351543]
+position = Vector2(-9.536743e-07, 0)
+scale = Vector2(0.112346195, 0.112346195)
+texture = ExtResource("1_g8h8n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=1823573485]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_3j8xh")
+autoplay = &"parado"

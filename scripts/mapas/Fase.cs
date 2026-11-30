@@ -8,6 +8,12 @@ public partial class Fase : Node2D
 	[Export] public Camera2D CameraDaFase { get; set; }
 	[Export] public CaixaDialogo InterfaceDialogo { get; set; }
 
+	public override void _EnterTree()
+	{
+		if (SceneFilePath == InteracaoMissoes.Floresta && CameraDaFase is not null)
+			TamanhoDoMapa.IgualarAVila(this, CameraDaFase);
+	}
+
 	public override void _Ready()
 	{
 		if (CenaHeroi is null || PontoInicialHeroi is null)
@@ -20,6 +26,7 @@ public partial class Fase : Node2D
 		heroi.Name = "Heroi";
 		var grupo = GrupoPersonagens ?? this;
 		heroi.Position = grupo.ToLocal(PontoInicialHeroi.GlobalPosition);
+		heroi.Scale /= grupo.GlobalScale;
 		grupo.AddChild(heroi);
 
 		if (CameraDaFase is not null)

@@ -42,7 +42,8 @@ public partial class InteracaoMissoes : CanvasLayer
         else if (fase.GetNodeOrNull<Node2D>("Itens_missao") is { } itens)
             RegistrarItens(fase, itens);
 
-        var placa = new Label { Position = _portao + new Vector2(-95, -35), Size = new Vector2(190, 28),
+        var placa = new Label { Position = fase.ToLocal(_portao + new Vector2(-95, -35)),
+            Scale = Vector2.One / fase.GlobalScale, Size = new Vector2(190, 28),
             HorizontalAlignment = HorizontalAlignment.Center, Text = naVila ? "Floresta Leste →" : "← Vila",
             MouseFilter = Control.MouseFilterEnum.Ignore, ZIndex = 5 };
         placa.AddThemeConstantOverride("outline_size", 6);

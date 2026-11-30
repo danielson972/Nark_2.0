@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bkp0otmygrfgu"]
+
+[ext_resource type="Texture2D" uid="uid://b44m4yqa3lgu6" path="res://assets/regions/cemiterio/Nark_Portas_Aco_Mausoleu_8_Frames.png" id="1_vxk7g"]
+[ext_resource type="Script" path="res://scripts/mapas/PortaAco.cs" id="2_porta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bloqueio"]
+size = Vector2(76, 20)
+
+[node name="Porta_aco" type="Node2D" unique_id=303918947]
+script = ExtResource("2_porta")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2024082367]
+texture_filter = 1
+scale = Vector2(1.3984375, 1.3203124)
+texture = ExtResource("1_vxk7g")
+hframes = 4
+vframes = 2
+
+[node name="Batente" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Bloqueio" type="CollisionShape2D" parent="Batente"]
+position = Vector2(0, 72)
+shape = SubResource("RectangleShape2D_bloqueio")

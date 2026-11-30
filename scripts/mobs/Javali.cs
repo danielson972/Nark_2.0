@@ -14,9 +14,11 @@ public partial class Javali : CharacterBody2D
 	[Export] public float AlcanceInvestida { get; set; } = 220f;
 	[Export] public float VelocidadeInvestida { get; set; } = 650f;
 	[Export] public float IntervaloAtaque { get; set; } = 1.8f;
+	[Export(PropertyHint.Range, "1,100,1,or_greater")] public int VidaMaxima { get; set; } = 4;
 	[Export] public int DanoAtaque { get; set; } = 1;
 	[Export] public float DistanciaEmpurrao { get; set; } = 200f;
 
+	private const float AlcanceGolpeHeroi = 74f;
 	private static readonly string[] SufixosDirecao =
 	[
 		"_direita", "_frente_direita", "", "_frente_esquerda",
@@ -25,6 +27,9 @@ public partial class Javali : CharacterBody2D
 	private readonly RandomNumberGenerator _sorteio = new();
 	private readonly Vector2[] _pontosPasseio = new Vector2[8];
 	private AnimationPlayer _animacao;
+	private Label _indicadorVida;
+	private int _vida;
+	private double _recargaGolpeHeroi;
 	private Vector2 _origem;
 	private Vector2 _destino;
 	private Vector2 _direcaoInvestida;
@@ -43,14 +48,55 @@ public partial class Javali : CharacterBody2D
 	{
 		_origem = GlobalPosition;
 		_animacao = GetNode<AnimationPlayer>("Sprite2D/AnimationPlayer");
+		_vida = Mathf.Max(1, VidaMaxima);
+		_indicadorVida = new Label
+		{
+			Position = new Vector2(-40, -62),
+			Size = new Vector2(80, 20),
+			HorizontalAlignment = HorizontalAlignment.Center,
+			MouseFilter = Control.MouseFilterEnum.Ignore,
+			ZIndex = 10
+		};
+		_indicadorVida.AddThemeFontSizeOverride("font_size", 14);
+		_indicadorVida.AddThemeConstantOverride("outline_size", 4);
+		AddChild(_indicadorVida);
+		AtualizarIndicadorVida();
 		_sorteio.Randomize();
 		SortearPercurso();
 		Parar();
 	}
 
+	public override void _UnhandledInput(InputEvent evento)
+	{
+		if (_vida <= 0 || _recargaGolpeHeroi > 0 || !evento.IsActionPressed("atacar"))
+			return;
+
+		foreach (Node no in GetTree().GetNodesInGroup("herois"))
+		{
+			if (no is not MovimentoHeroi heroi || !AlvoValido(heroi) || heroi.Coletando
+				|| GlobalPosition.DistanceTo(heroi.GlobalPosition) > AlcanceGolpeHeroi)
+				continue;
+
+			_vida = Mathf.Max(0, _vida - (1 + heroi.Ataque));
+			_recargaGolpeHeroi = 0.44;
+			AtualizarIndicadorVida();
+			GetViewport().SetInputAsHandled();
+			if (_vida == 0)
+				QueueFree();
+			return;
+		}
+	}
+
+	private void AtualizarIndicadorVida()
+	{
+		_indicadorVida.Text = $"HP {_vida}/{Mathf.Max(1, VidaMaxima)}";
+	}
+
+
 	public override void _PhysicsProcess(double delta)
 	{
 		Velocity = Vector2.Zero;
+		_recargaGolpeHeroi = System.Math.Max(0, _recargaGolpeHeroi - delta);
 		_recargaAtaque = System.Math.Max(0, _recargaAtaque - delta);
 		if (_alvo is not null && !PodePerseguir(_alvo))
 			AbandonarPerseguicao();
